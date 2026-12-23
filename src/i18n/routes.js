@@ -1,7 +1,9 @@
 const services = ["design", "web", "automation"];
 const slugs = { en: { automation: "automation" }, fr: { automation: "automatisation" } };
-const prefix = { en: "", fr: "/fr" };
+const root = import.meta.env.BASE_URL.replace(/\/$/, "");
+const prefix = { en: root, fr: `${root}/fr` };
 
+export const filePath = (name) => `${root}/${name}`;
 export const homePath = (lang) => `${prefix[lang]}/`;
 export const contactPath = (lang) => `${prefix[lang]}/contact/`;
 export const serviceSlug = (lang, service) => slugs[lang][service] ?? service;

@@ -1,9 +1,12 @@
 ---
 import NotFound from "../components/NotFound.astro";
+import { homePath } from "../i18n/routes.js";
+
+const french = homePath("fr");
 ---
 
 <NotFound lang="en">
-  <script is:inline slot="head">
-    if (location.pathname.startsWith("/fr/")) location.replace("/fr/404/");
+  <script is:inline slot="head" define:vars={{ french }}>
+    if (location.pathname.startsWith(french)) location.replace(`${french}404/`);
   </script>
 </NotFound>

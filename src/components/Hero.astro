@@ -1,5 +1,5 @@
 ---
-import { contactPath, servicePath } from "../i18n/index.js";
+import { contactPath, filePath, servicePath } from "../i18n/index.js";
 
 const { lang, copy } = Astro.props;
 const words = ["Vertical", "Studio"];
@@ -24,7 +24,7 @@ const words = ["Vertical", "Studio"];
     </h1>
 
     <canvas class="hero__cube" data-cube aria-hidden="true"></canvas>
-    <img class="hero__fallback" src="/eliacube.svg" alt="" width="904" height="925" />
+    <img class="hero__fallback" src={filePath("eliacube.svg")} alt="" width="904" height="925" />
 
     <div class="hero__foot" data-foot>
       <nav class="hero__links" aria-label={copy.shortcuts}>
