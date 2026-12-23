@@ -5,7 +5,7 @@ import { createMovement } from "./stage/movement.js";
 import { createFlash } from "./stage/flash.js";
 import { announce } from "./arrival.js";
 import { read, write } from "./storage.js";
-import { cubeHome, fitTitle, gearTrain, isPortrait } from "./stage/layout.js";
+import { cubeHome, fitTitle, gearTrain, isPortrait, whenVisible } from "./stage/layout.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -89,6 +89,8 @@ function buildOpening() {
 }
 
 async function start() {
+  const stage = hero.querySelector(".hero__stage");
+  await whenVisible(stage);
   const portrait = isPortrait();
   const pixelRatio = Math.min(window.devicePixelRatio, portrait ? 1.75 : 1.5);
   const movement = createMovement(hero.querySelector("[data-movement]"), {
@@ -96,7 +98,6 @@ async function start() {
   });
   const cube = await createCube(hero.querySelector("[data-cube]"), { pixelRatio, haze: [0.72, 0.78, 1] });
   const flash = createFlash(hero.querySelector("[data-flash]"), { pixelRatio: 1 });
-  const stage = hero.querySelector(".hero__stage");
   let width = 0;
   let height = 0;
   let home;

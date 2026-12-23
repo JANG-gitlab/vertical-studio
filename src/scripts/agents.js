@@ -1,4 +1,5 @@
 import { arrival } from "./arrival.js";
+import { whenVisible } from "./stage/layout.js";
 
 const PACE = 1.15;
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -235,7 +236,7 @@ function prepare(name, create) {
 }
 
 if (!calm) {
-  document.fonts.ready.then(() => {
+  Promise.all([document.fonts.ready, whenVisible(document.querySelector("#services"))]).then(() => {
     prepare("design", draw);
     prepare("web", build);
     prepare("automation", automate);

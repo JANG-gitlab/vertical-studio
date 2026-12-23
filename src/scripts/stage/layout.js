@@ -1,3 +1,13 @@
+export function whenVisible(element) {
+  return new Promise((resolve) => {
+    new ResizeObserver((_, observer) => {
+      if (!element.clientWidth) return;
+      observer.disconnect();
+      resolve();
+    }).observe(element);
+  });
+}
+
 export const isPortrait = () => window.matchMedia("(max-aspect-ratio: 4/5)").matches;
 
 function mesh(parent, { teeth, angle, ...rest }) {
