@@ -1,0 +1,5 @@
+---
+const { text } = Astro.props;
+---
+
+<span class="letters" aria-hidden="true">{[...text].map((letter) => (letter === " " ? " " : <i>{letter}</i>))}</span>

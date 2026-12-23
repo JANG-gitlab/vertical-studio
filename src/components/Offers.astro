@@ -1,0 +1,36 @@
+---
+import AutomationExample from "./examples/AutomationExample.astro";
+import DesignExample from "./examples/DesignExample.astro";
+import WebExample from "./examples/WebExample.astro";
+
+const { service, page, getLabel, sampleLabel } = Astro.props;
+const grounds = ["bone", "blue", "bone", "night"];
+const tones = { bone: "blue", blue: "bone", night: "bone" };
+---
+
+<section class="offers">
+  <h2 data-tone="blue">{page.listTitle}</h2>
+  {
+    page.list.map(({ id, title, detail, get, example }, index) => (
+      <article id={id} data-say={id === "print" ? id : undefined} class={`offers__row offers__row--${grounds[index]}`} data-tone={tones[grounds[index]]}>
+        <div class="offers__text">
+          <h3>{title}</h3>
+          <p>{detail}</p>
+          <p class="offers__get">
+            <b>{getLabel}</b> {get}
+          </p>
+        </div>
+        <div class="offers__example">
+          <p class="offers__sample">{sampleLabel}</p>
+          {service === "design" && <DesignExample id={id} copy={example} />}
+          {service === "web" && <WebExample id={id} copy={example} />}
+          {service === "automation" && <AutomationExample id={id} copy={example} />}
+          <p class="offers__note">{example.note}</p>
+        </div>
+      </article>
+    ))
+  }
+</section>
+<script>
+  import "../scripts/examples.js";
+</script>

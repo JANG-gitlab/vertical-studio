@@ -1,0 +1,19 @@
+---
+import { servicePath } from "../../i18n/index.js";
+
+const { lang, copy } = Astro.props;
+---
+
+<section class="resizer" data-say="resizer" data-tone="bone" data-resizer>
+  <h2>{copy.title}</h2>
+  <div class="resizer__room">
+    <div class="resizer__screen">
+      <iframe src={servicePath(lang, "design")} title={copy.frame} loading="lazy" tabindex="-1"></iframe>
+      <div class="resizer__handle" data-handle role="slider" tabindex="0" aria-label={copy.label} aria-valuemin="320" aria-valuemax="1400" aria-valuenow="320"></div>
+    </div>
+  </div>
+  <p>{copy.note}</p>
+</section>
+<script>
+  import "../../scripts/tools/resizer.js";
+</script>

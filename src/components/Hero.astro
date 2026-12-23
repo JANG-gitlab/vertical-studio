@@ -1,0 +1,39 @@
+---
+import { contactPath, servicePath } from "../i18n/index.js";
+
+const { lang, copy } = Astro.props;
+const words = ["Vertical", "Studio"];
+---
+
+<section class="hero" data-hero data-tone="bone">
+  <div class="hero__stage">
+    <canvas class="hero__movement" data-movement aria-hidden="true"></canvas>
+
+    <h1 class="hero__title" data-title aria-label="Vertical Studio">
+      {
+        words.map((word) => (
+          <span class={`hero__word hero__word--${word.toLowerCase()}`} aria-hidden="true">
+            {[...word].map((letter) => (
+              <span class="hero__letter">
+                <span>{letter}</span>
+              </span>
+            ))}
+          </span>
+        ))
+      }
+    </h1>
+
+    <canvas class="hero__cube" data-cube aria-hidden="true"></canvas>
+    <img class="hero__fallback" src="/eliacube.svg" alt="" width="904" height="925" />
+
+    <div class="hero__foot" data-foot>
+      <nav class="hero__links" aria-label={copy.shortcuts}>
+        {copy.services.map(({ service, link }) => <a href={servicePath(lang, service)}>{link}</a>)}
+      </nav>
+      <p>{copy.lead}</p>
+      <a class="cta" href={contactPath(lang)}>{copy.cta}</a>
+    </div>
+
+    <canvas class="hero__flash" data-flash aria-hidden="true"></canvas>
+  </div>
+</section>

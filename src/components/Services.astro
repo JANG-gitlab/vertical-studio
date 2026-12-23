@@ -1,0 +1,44 @@
+---
+import { servicePath } from "../i18n/index.js";
+
+const { lang, copy } = Astro.props;
+const { agents, services } = copy.home;
+---
+
+<section class="services" id="services" data-say="services" data-tone="blue">
+  <h2 class="hidden">{copy.footer.services}</h2>
+  <ul class="services__lines">
+    {
+      services.map(({ service, thin, bold, see }) => (
+        <li data-service={service}>
+          <div class="services__panel">
+            <a href={servicePath(lang, service)}>
+              <span class="services__line">
+                <i>{thin}</i><b>{bold}</b>
+              </span>
+              <span class="services__see">{see} →</span>
+            </a>
+            <dl class="services__offers">
+              {copy.services[service].list.map(({ id, title, short }) => (
+                <div>
+                  <dt><a class="link" href={`${servicePath(lang, service)}#${id}`}>{title}</a></dt>
+                  <dd>{short}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="agent" data-agent={JSON.stringify(agents)} aria-hidden="true">
+              <div class="agent__frame"><i /><i /><i /><i /></div>
+              <div class="agent__cursor">
+                <svg viewBox="0 0 20 24" width="24" height="29"><path d="M1 1v19l5.4-4.8L10 23l3.6-1.6-3.5-7.6 7.4-.6z" /></svg>
+                <span />
+              </div>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+<script>
+  import "../scripts/agents.js";
+</script>

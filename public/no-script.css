@@ -1,0 +1,43 @@
+html .hero {
+  height: 100vh;
+}
+
+html .hero__stage {
+  background: var(--blue);
+}
+
+html .hero__fallback {
+  position: absolute;
+  right: 8vw;
+  bottom: 8vh;
+  display: block;
+  width: auto;
+  height: 46vh;
+  filter: brightness(0) invert(0.92) sepia(0.12);
+}
+
+html .services {
+  margin-top: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+html .names,
+html .kit,
+html .resizer,
+html .hours,
+html .offers__example {
+  display: none;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  html .hero__fallback {
+    right: 6vw;
+    bottom: 42vh;
+    height: 22vh;
+  }
+}
+
+html .services__lines li {
+  height: auto;
+}

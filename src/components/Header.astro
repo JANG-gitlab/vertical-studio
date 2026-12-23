@@ -1,0 +1,17 @@
+---
+import Logo from "./Logo.astro";
+import { contactPath, homePath } from "../i18n/index.js";
+
+const { lang, copy, alternate } = Astro.props;
+const other = lang === "en" ? "fr" : "en";
+---
+
+<header class="header" data-header>
+  <a class="header__home" href={homePath(lang)}><Logo /><span>Vertical Studio</span></a>
+  <nav>
+    <a href={`${homePath(lang)}#services`}>{copy.footer.services}</a>
+    <a href={`${homePath(lang)}#work`}>{copy.header.work}</a>
+    <a href={contactPath(lang)}>{copy.header.contact}</a>
+    <a href={alternate} lang={other} hreflang={other} aria-label={copy.otherLanguage}>{other.toUpperCase()}</a>
+  </nav>
+</header>

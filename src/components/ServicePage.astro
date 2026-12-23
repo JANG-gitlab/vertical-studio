@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import Hours from "./tools/Hours.astro";
+import Letters from "./Letters.astro";
+import Names from "./tools/Names.astro";
+import Offers from "./Offers.astro";
+import OwnPage from "./tools/OwnPage.astro";
+import { copy, nextService, servicePath } from "../i18n/index.js";
+
+const { lang, service } = Astro.props;
+const text = copy[lang];
+const page = text.services[service];
+const next = nextService(service);
+const looks = {
+  design: { ground: "bone", tone: "blue", closing: "blue" },
+  web: { ground: "blue", tone: "bone", closing: "night" },
+  automation: { ground: "night", tone: "bone", closing: "blue" },
+};
+const { ground, tone, closing } = looks[service];
+---
+
+<Base
+  lang={lang}
+  title={page.title}
+  description={page.description}
+  alternate={servicePath(lang === "en" ? "fr" : "en", service)}
+  closing={closing}
+>
+  <section class={`page page--${ground}`} data-tone={tone} data-say={service}>
+    <h1 class="page__title" data-weight data-fit aria-label={page.name}><Letters text={page.name} /></h1>
+    <p class="page__lead">{page.lead}</p>
+  </section>
+
+  {service === "design" && <Names copy={page.tool} />}
+  {service === "web" && <OwnPage lang={lang} copy={page.tool} />}
+  {service === "automation" && <Hours lang={lang} copy={page} />}
+
+  <Offers service={service} page={page} getLabel={text.offerGet} sampleLabel={text.sample} />
+
+  <section class="offer" data-tone="blue">
+    <dl class="offer__questions">
+      {
+        page.questions.map(([question, answer]) => (
+          <div>
+            <dt>{question}</dt>
+            <dd>{answer}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <a class="offer__next link" href={servicePath(lang, next)}>{text.nextPage} {text.services[next].name} →</a>
+  </section>
+  <script>
+    import "../scripts/fit.js";
+  </script>
+</Base>

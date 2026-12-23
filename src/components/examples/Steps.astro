@@ -1,0 +1,14 @@
+---
+const { steps } = Astro.props;
+---
+
+<ol class="steps" data-sequence>
+  {
+    steps.map(([when, what]) => (
+      <li>
+        <span>{when}</span>
+        <b>{what}</b>
+      </li>
+    ))
+  }
+</ol>

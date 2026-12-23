@@ -1,0 +1,20 @@
+---
+const { copy } = Astro.props;
+---
+
+<section class="names" data-tone="bone" data-names>
+  <div class="names__form">
+    <label for="brand-name">{copy.title}</label>
+    <input id="brand-name" type="text" value={copy.value} maxlength="28" autocomplete="off" spellcheck="false" aria-label={copy.label} />
+  </div>
+  <div class="names__wall" aria-hidden="true">
+    <div class="names__poster names__poster--tall"><span data-name data-fill></span></div>
+    <div class="names__poster names__poster--round"><svg viewBox="0 0 400 400"></svg></div>
+    <div class="names__poster names__poster--stack"></div>
+    <div class="names__poster names__poster--cut"><span data-name data-fill></span></div>
+  </div>
+  <p>{copy.note}</p>
+</section>
+<script>
+  import "../../scripts/tools/names.js";
+</script>

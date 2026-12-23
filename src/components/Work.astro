@@ -1,0 +1,13 @@
+---
+import OpenCube from "./work/OpenCube.astro";
+
+const { copy } = Astro.props;
+---
+
+<section class="work" id="work">
+  <header class="work__intro" data-tone="bone">
+    <h2>{copy.work.title}</h2>
+    <p>{copy.work.intro}</p>
+  </header>
+  <OpenCube copy={copy.self} />
+</section>

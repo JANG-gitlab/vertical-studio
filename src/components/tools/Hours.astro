@@ -1,0 +1,25 @@
+---
+const { lang, copy } = Astro.props;
+const { tool } = copy;
+const minutes = [30, 25, 15];
+---
+
+<section class="hours" data-say="hours" data-tone="bone" data-hours data-lang={lang}>
+  <h2>{tool.title}</h2>
+  <div class="hours__tasks">
+    {
+      tool.tasks.map((task, index) => (
+        <label class="range">
+          <span>{task}</span>
+          <span class="hours__value"><b>{minutes[index]}</b> {tool.unit}</span>
+          <input type="range" min="0" max="120" step="5" value={minutes[index]} />
+        </label>
+      ))
+    }
+  </div>
+  <p class="hours__total" aria-live="polite"><output></output> <span>{tool.result}</span></p>
+  <p class="hours__note">{tool.note}</p>
+</section>
+<script>
+  import "../../scripts/tools/hours.js";
+</script>

@@ -1,0 +1,9 @@
+---
+import ServicePage from "../../components/ServicePage.astro";
+import { servicePages } from "../../i18n/index.js";
+
+export const getStaticPaths = () => servicePages("en");
+const { service } = Astro.props;
+---
+
+<ServicePage lang="en" service={service} />

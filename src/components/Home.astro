@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "./Hero.astro";
+import Method from "./Method.astro";
+import Services from "./Services.astro";
+import Work from "./Work.astro";
+import { copy, homePath } from "../i18n/index.js";
+
+const { lang } = Astro.props;
+const text = copy[lang];
+---
+
+<Base lang={lang} title={text.home.title} description={text.home.description} alternate={homePath(lang === "en" ? "fr" : "en")}>
+  <Hero lang={lang} copy={text.home} />
+  <Services lang={lang} copy={text} />
+  <Work copy={text.home} />
+  <Method copy={text.home.method} />
+  <script>
+    import "../scripts/hero.js";
+    import "../scripts/work/open-cube.js";
+  </script>
+</Base>

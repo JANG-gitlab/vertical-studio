@@ -1,0 +1,288 @@
+.logo {
+  display: block;
+  fill: currentColor;
+}
+
+.guide {
+  --ground: var(--blue);
+  --ink: var(--bone);
+  position: fixed;
+  z-index: 11;
+  right: calc(var(--gutter) * 0.6);
+  bottom: calc(var(--gutter) * 0.6);
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.guide[data-on="bone"] {
+  --ground: var(--bone);
+  --ink: var(--blue);
+}
+
+.guide [hidden],
+.guide[hidden] {
+  display: none;
+}
+
+.guide__cube {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ground);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.guide__cube .logo {
+  width: 70px;
+  margin: auto;
+}
+
+.guide__cube.is-alive .logo {
+  display: none;
+}
+
+.guide__cube canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 192px;
+  height: 192px;
+  translate: -50% -50%;
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  pointer-events: none;
+}
+
+.guide__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 28px - var(--gutter) * 1.2);
+  max-height: calc(100svh - 28px - var(--gutter) * 1.2);
+  width: min(380px, calc(100vw - 96px - var(--gutter) * 1.2 - 6px));
+  margin-bottom: 14px;
+  padding: 0 22px;
+  background: var(--ground);
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+.guide__voice {
+  display: block;
+  flex: none;
+  width: calc(100% + 44px);
+  height: 44px;
+  margin: 0 -22px 10px;
+}
+
+.guide__body {
+  min-height: 0;
+  margin: 0 -22px;
+  padding: 0 22px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.guide__question {
+  margin-bottom: 6px;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.guide__question::before {
+  content: "« ";
+}
+
+.guide__question::after {
+  content: " »";
+}
+
+.guide__question:lang(en)::before {
+  content: "“";
+}
+
+.guide__question:lang(en)::after {
+  content: "”";
+}
+
+.guide__speech {
+  padding-right: 12px;
+  font-size: 1.15em;
+  font-weight: 500;
+  line-height: 1.32;
+}
+
+.guide__speech span {
+  animation: guide-word 0.2s both;
+}
+
+@keyframes guide-word {
+  from {
+    opacity: 0;
+  }
+}
+
+.guide__go {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.guide__asks {
+  display: grid;
+  gap: 2px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide__asks button {
+  min-height: 36px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+.guide form {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 12px;
+  border-bottom: 2px solid;
+}
+
+.guide input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5em 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.guide input:focus-visible {
+  outline: none;
+}
+
+.guide form:focus-within {
+  border-bottom-width: 4px;
+}
+
+.guide input::placeholder {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.guide form button {
+  cursor: pointer;
+}
+
+.guide__note {
+  margin-top: 12px;
+  font-size: 0.82em;
+}
+
+.guide__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--ground);
+  color: inherit;
+  cursor: pointer;
+}
+
+.guide__close path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 640px) {
+  .guide {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .guide__cube {
+    width: 72px;
+    height: 72px;
+  }
+
+  .guide__cube canvas {
+    width: 148px;
+    height: 148px;
+  }
+
+  .guide__cube .logo {
+    width: 54px;
+  }
+
+  .guide__panel {
+    width: calc(100vw - var(--gutter) * 1.2);
+    max-height: calc(100vh - 104px);
+    max-height: calc(100svh - 104px);
+    margin-bottom: 4px;
+    padding: 0 16px;
+  }
+
+  .guide__body {
+    margin: 0 -16px;
+    padding: 0 16px 14px;
+  }
+
+  .guide__voice {
+    width: calc(100% + 32px);
+    height: 32px;
+    margin: 0 -16px 8px;
+  }
+
+  .guide__speech {
+    font-size: 1.05em;
+  }
+
+  .guide.is-brief {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .is-brief .guide__panel {
+    width: calc(100vw - 88px - var(--gutter) * 1.2);
+    max-width: 270px;
+    margin: 0;
+    padding: 0 12px;
+  }
+
+  .is-brief .guide__voice {
+    display: none;
+  }
+
+  .is-brief .guide__body {
+    margin: 0 -12px;
+    padding: 10px 40px 10px 12px;
+  }
+
+  .is-brief .guide__speech {
+    padding: 0;
+    font-size: 0.95em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide__speech span {
+    animation: none;
+  }
+}

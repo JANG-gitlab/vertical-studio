@@ -1,0 +1,64 @@
+---
+import "@fontsource-variable/big-shoulders-display";
+import "@fontsource-variable/space-grotesk";
+import "../styles/global.css";
+import "../styles/work.css";
+import "../styles/pages.css";
+import "../styles/offers.css";
+import "../styles/texture.css";
+import "../styles/guide.css";
+import Closing from "../components/Closing.astro";
+import Guide from "../components/Guide.astro";
+import Header from "../components/Header.astro";
+import { copy } from "../i18n/index.js";
+
+const { lang, title, description, alternate, closing = "blue", indexed = true } = Astro.props;
+const other = lang === "en" ? "fr" : "en";
+const absolute = (path) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vertical Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!indexed && <meta name="robots" content="noindex" />}
+    {
+      Astro.site && indexed && (
+        <>
+          <link rel="canonical" href={absolute(Astro.url.pathname)} />
+          <link rel="alternate" hreflang={lang} href={absolute(Astro.url.pathname)} />
+          <link rel="alternate" hreflang={other} href={absolute(alternate)} />
+          <meta property="og:url" content={absolute(Astro.url.pathname)} />
+          <meta property="og:image" content={absolute("/share.jpg")} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )
+    }
+    <meta name="theme-color" content="#1f1fff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <noscript><link rel="stylesheet" href="/no-script.css" /></noscript>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{copy[lang].skip}</a>
+    <Header lang={lang} copy={copy[lang]} alternate={alternate} />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    {closing && <Closing lang={lang} copy={copy[lang]} tone={closing} />}
+    <Guide lang={lang} copy={copy[lang]} />
+    <script>
+      import "../scripts/header.js";
+      import "../scripts/letters.js";
+    </script>
+  </body>
+</html>

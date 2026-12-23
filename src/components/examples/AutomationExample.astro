@@ -1,0 +1,50 @@
+---
+import Choices from "./Choices.astro";
+import Steps from "./Steps.astro";
+
+const { id, copy } = Astro.props;
+---
+
+{
+  id === "messages" && (
+    <ul class="inbox" data-sequence>
+      {copy.rows.map(([message, result], index) => (
+        <li class:list={{ "inbox__urgent": index === 1 }}>
+          <span>{message}</span>
+          <b>{result}</b>
+        </li>
+      ))}
+    </ul>
+  )
+}
+{
+  id === "orders" && (
+    <div class="order" data-sequence>
+      <p>{copy.message.map(([text, field]) => (field === undefined ? text : <mark>{text}</mark>))}</p>
+      <dl>
+        {copy.fields.map((field, index) => (
+          <div>
+            <dt>{field}</dt>
+            <dd>{copy.message.find((part) => part[1] === index)[0]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+{id === "paperwork" && <Steps steps={copy.steps} />}
+{
+  id === "assistant" && (
+    <div class="assistant" data-choice="0">
+      <Choices label={copy.label} options={copy.questions.map(([question]) => question)} />
+      <div class="assistant__answers" aria-live="polite">
+        {copy.questions.map(([, answer, source]) => (
+          <p data-answer>
+            <b>{answer}</b>
+            <span>{source}</span>
+          </p>
+        ))}
+      </div>
+    </div>
+  )
+}

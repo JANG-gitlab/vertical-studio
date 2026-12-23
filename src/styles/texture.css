@@ -1,0 +1,33 @@
+.page--bone,
+.page--night,
+.method,
+.closing--night,
+.offers__row--night {
+  --grain: #17173a;
+  --texture: url("../assets/folds.webp");
+  position: relative;
+  isolation: isolate;
+}
+
+.page--bone,
+.method {
+  --grain: #ded8ca;
+}
+
+.page--night {
+  --texture: url("../assets/relief.webp");
+}
+
+.page--bone::before,
+.page--night::before,
+.method::before,
+.closing--night::before,
+.offers__row--night::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--grain);
+  mask: var(--texture) center / 1600px 1000px;
+  pointer-events: none;
+}

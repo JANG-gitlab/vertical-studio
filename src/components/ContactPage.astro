@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import { EMAIL, contactPath, copy } from "../i18n/index.js";
+
+const { lang } = Astro.props;
+const { contact } = copy[lang];
+const { form } = contact;
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+---
+
+<Base
+  lang={lang}
+  title={contact.title}
+  description={contact.description}
+  alternate={contactPath(lang === "en" ? "fr" : "en")}
+  closing={false}
+>
+  <section class="contact" data-tone="bone">
+    <h1>{contact.heading}</h1>
+    <p class="contact__hint">{contact.hint}</p>
+    <form
+      data-contact
+      action={endpoint ?? `mailto:${EMAIL}`}
+      method="post"
+      enctype={endpoint ? undefined : "text/plain"}
+      data-endpoint={endpoint}
+      data-email={EMAIL}
+      data-subject={form.subject}
+      data-sending={form.sending}
+      data-sent={form.sent}
+      data-failed={form.failed}
+      data-mail={form.mail}
+    >
+      <p class="contact__sentence">
+        {form.hello}{" "}
+        <input name="name" type="text" required pattern=".*\S.*" maxlength="80" autocomplete="name" placeholder={form.name} aria-label={form.name} />{" "}
+        {form.need}{" "}
+        <select name="need" aria-label={form.need}>
+          {form.needs.map((need) => <option>{need}</option>)}
+        </select>{" "}
+        {form.for}{" "}
+        <input name="project" type="text" required pattern=".*\S.*" maxlength="140" placeholder={form.project} aria-label={form.project} />
+      </p>
+      <p class="contact__sentence">
+        {form.budget}{" "}
+        <select name="budget" aria-label={form.budget}>
+          {form.budgets.map((budget) => <option>{budget}</option>)}
+        </select>
+      </p>
+      <p class="contact__sentence">
+        {form.reply}{" "}
+        <input name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]+" maxlength="120" autocomplete="email" placeholder={form.email} aria-label={form.email} />
+      </p>
+      <label class="contact__more">
+        <span>{form.more}</span>
+        <textarea name="message" rows="3" maxlength="1500"></textarea>
+      </label>
+      <button type="submit">{form.send}</button>
+      <p class="contact__status" role="status"></p>
+      <p class="contact__direct">
+        <span>{form.direct} <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a></span>
+        <button class="link" type="button" data-copy data-copied={form.copied}>{form.copy}</button>
+      </p>
+    </form>
+  </section>
+  <script>
+    import "../scripts/contact.js";
+  </script>
+</Base>

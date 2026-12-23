@@ -1,0 +1,18 @@
+---
+const { copy } = Astro.props;
+---
+
+<section class="method" id="method" data-tone="blue">
+  <h2>{copy.title}</h2>
+  <ol>
+    {
+      copy.steps.map(([title, text]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="method__aside">{copy.aside}</p>
+</section>

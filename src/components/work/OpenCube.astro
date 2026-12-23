@@ -1,0 +1,16 @@
+---
+const { copy } = Astro.props;
+---
+
+<article class="case opened" data-tone="bone" data-say="work" data-open-cube>
+  <canvas aria-hidden="true"></canvas>
+  <div class="case__text">
+    <p>{copy.kind}</p>
+    <h3>{copy.name}</h3>
+    <p>{copy.text}</p>
+    <label class="range">
+      <span>{copy.slider}</span>
+      <input type="range" min="0" max="100" value="0" />
+    </label>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { copy, homePath } from "../i18n/index.js";
+
+const { lang } = Astro.props;
+const { missing } = copy[lang];
+---
+
+<Base lang={lang} title={missing.title} description={missing.text} alternate={homePath(lang === "en" ? "fr" : "en")} indexed={false}>
+  <slot name="head" slot="head" />
+  <section class="page page--night" data-tone="bone">
+    <h1 class="page__title" style="font-size: 40vw">404</h1>
+    <p class="page__lead">
+      {missing.text} <a class="link" href={homePath(lang)}>{missing.back}</a>
+    </p>
+  </section>
+</Base>

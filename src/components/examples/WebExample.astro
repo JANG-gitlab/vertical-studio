@@ -1,0 +1,58 @@
+---
+import Choices from "./Choices.astro";
+
+const { id, copy } = Astro.props;
+const bars = Array.from({ length: 56 }, (_, index) => {
+  const swell = Math.sin((index / 55) * Math.PI) * 0.55 + 0.3;
+  return Math.round(swell * (55 + 45 * Math.sin(index * 1.9) * Math.cos(index * 0.7)));
+});
+const layers = Array.from({ length: 14 }, (_, index) => index);
+---
+
+{
+  id === "showcase" && (
+    <div class="clock" data-clock data-open={copy.open} data-closed={copy.closed}>
+      <p>
+        {copy.clock} <time></time>
+      </p>
+      <b data-clock-state>{copy.open}</b>
+    </div>
+  )
+}
+{
+  id === "booking" && (
+    <div class="booking" data-booking={copy.after}>
+      <b aria-live="polite">{copy.before}</b>
+      <Choices label={copy.label} options={copy.slots} chosen={-1} />
+    </div>
+  )
+}
+{
+  id === "artist" && (
+    <div class="track" data-track data-length={copy.length}>
+      <div class="track__bars" aria-hidden="true">
+        {bars.map((height) => <i style={`height: ${height}%`} />)}
+      </div>
+      <input type="range" min="0" max="100" value="34" aria-label={copy.label} />
+      <p>
+        <span data-track-time>1:06</span>
+        <span>{`${Math.floor(copy.length / 60)}:${String(copy.length % 60).padStart(2, "0")}`}</span>
+      </p>
+    </div>
+  )
+}
+{
+  id === "interactive" && (
+    <div class="solid" data-solid>
+      <div class="solid__stage">
+        <p class="solid__word" aria-label={copy.word}>
+          {layers.map((layer) => <span aria-hidden="true" style={`--layer: ${layer}`}>{copy.word}</span>)}
+        </p>
+      </div>
+      <label class="range">
+        <span>{copy.label}</span>
+        <input type="range" min="-70" max="70" value="-32" />
+      </label>
+    </div>
+  )
+}

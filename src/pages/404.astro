@@ -1,0 +1,9 @@
+---
+import NotFound from "../components/NotFound.astro";
+---
+
+<NotFound lang="en">
+  <script is:inline slot="head">
+    if (location.pathname.startsWith("/fr/")) location.replace("/fr/404/");
+  </script>
+</NotFound>

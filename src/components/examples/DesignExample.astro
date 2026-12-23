@@ -1,0 +1,47 @@
+---
+import Choices from "./Choices.astro";
+
+const { id, copy } = Astro.props;
+const terms = JSON.stringify(copy.terms ?? copy);
+---
+
+{
+  id === "identity" && (
+    <div class="kit" data-kit="identity" data-terms={terms}>
+      <div class="kit__stage" data-stage />
+      <Choices label={copy.label} options={copy.palettes} />
+    </div>
+  )
+}
+{
+  id === "print" && (
+    <div class="kit kit--print" data-kit="print" data-choice="2" data-terms={terms}>
+      <div class="kit__stage" data-stage />
+      <Choices label={copy.label} options={copy.formats} chosen={2} />
+      <button class="link kit__tear" type="button" data-tear>{copy.tear}</button>
+    </div>
+  )
+}
+{
+  id === "social" && (
+    <div class="kit" data-kit="social" data-terms={terms}>
+      <div class="kit__stage" data-stage />
+      <label class="kit__field">
+        <span>{copy.label}</span>
+        <input type="text" value={copy.value} maxlength="28" autocomplete="off" />
+      </label>
+    </div>
+  )
+}
+{
+  id === "launch" && (
+    <div class="kit" data-kit="launch" data-terms={terms}>
+      <p class="kit__count"><b data-count /> <span data-step /></p>
+      <div class="kit__stage" data-stage />
+      <label class="range">
+        <span>{copy.label}</span>
+        <input type="range" min="0" max="30" value="4" dir="rtl" />
+      </label>
+    </div>
+  )
+}

@@ -1,0 +1,8 @@
+---
+import { readFileSync } from "node:fs";
+
+const source = readFileSync("public/eliacube.svg", "utf8");
+const drawing = source.slice(source.indexOf("<g "), source.lastIndexOf("</svg>")).replace(' color="#1f1fff"', "");
+---
+
+<svg class="logo" viewBox="0 0 904 925" aria-hidden="true" set:html={drawing} />

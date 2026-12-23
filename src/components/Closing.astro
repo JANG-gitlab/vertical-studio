@@ -1,0 +1,23 @@
+---
+import Letters from "./Letters.astro";
+import { EMAIL, contactPath, homePath, servicePath } from "../i18n/index.js";
+
+const { lang, copy, tone = "blue" } = Astro.props;
+---
+
+<footer class={`closing closing--${tone}`} data-tone={tone === "bone" ? "blue" : "bone"}>
+  <a class="closing__link" href={contactPath(lang)} data-weight aria-label={copy.closing.line.join("")}>
+    {copy.closing.line.map((line) => <span class="closing__line"><Letters text={line.trim()} /></span>)}
+  </a>
+  <p>{copy.closing.text}</p>
+  <nav class="closing__nav" aria-label={copy.footer.services}>
+    <a href={homePath(lang)}>Vertical Studio</a>
+    {
+      Object.entries(copy.services).map(([service, { name }]) => (
+        <a href={servicePath(lang, service)}>{name}</a>
+      ))
+    }
+    <a href={contactPath(lang)}>{copy.header.contact}</a>
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+  </nav>
+</footer>
